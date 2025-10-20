@@ -1,0 +1,27 @@
+const express = require("express");
+const bodyParser = require("body-parser");
+
+const app = express();
+app.use(bodyParser.json());
+
+app.post("/webhook", (req, res) => {
+  const intent = req.body.queryResult.intent.displayName;
+
+  if (intent === "NearbyDoctorIntent") {
+    const doctors = [
+      "Dr. Rahul – City Hospital, 2 km away",
+      "Dr. Meena – Green Clinic, 1.5 km away",
+      "Dr. Joseph – Sunrise Hospital, 3 km away"
+    ];
+    const randomDoctor = doctors[Math.floor(Math.random() * doctors.length)];
+    res.json({ fulfillmentText: `Here’s a nearby doctor: ${randomDoctor}` });
+  } else {
+    res.json({ fulfillmentText: "Sorry, I couldn’t find that info." });
+  }
+});
+
+app.get("/", (req, res) => {
+  res.send("Dialogflow Webhook is running!");
+});
+
+app.listen(3000, () => console.log("Server started on port 3000"));
